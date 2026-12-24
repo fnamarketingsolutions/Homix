@@ -33,7 +33,7 @@ export function setCsrfCookie(response, token, origin) {
   response.cookie(csrfCookieName(origin), token, {
     httpOnly: false,
     secure: config.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: config.NODE_ENV === "production" ? "none" : "lax",
     path: "/",
     maxAge: 2 * 60 * 60 * 1000,
   });
