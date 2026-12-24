@@ -21,7 +21,7 @@ export function getAuthCookieNames(origin) {
 function baseCookieOptions() {
   return {
     secure: config.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: config.NODE_ENV === "production" ? "none" : "lax",
   };
 }
 

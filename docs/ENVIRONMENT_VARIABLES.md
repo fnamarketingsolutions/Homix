@@ -31,7 +31,7 @@ The root `.env.example` documents API and integration settings. Do not commit `.
 | `TWILIO_ACCOUNT_SID` | Integration | Twilio account identifier. |
 | `TWILIO_AUTH_TOKEN` | Integration | Private Twilio token. |
 | `TWILIO_FROM_NUMBER` | Production | Twilio-owned E.164 sender number for SMS verification. |
-| `REDIS_URL` | Production | Redis connection URL used by BullMQ for provider offers, notification delivery, payout release and webhook recovery; required for production. |
+| `REDIS_URL` | Optional | Redis connection URL used by BullMQ for provider offers, notification delivery, payout release and webhook recovery. When omitted, notifications use inline delivery and Redis-dependent offer/payout/webhook queues are unavailable. |
 | `MATCHING_OFFER_TTL_SECONDS` | No | Provider job-offer response window; defaults to `1800` seconds and is bounded to 60–86400 seconds. |
 | `JSON_BODY_LIMIT` | No | JSON and form request size limit; defaults to `1mb`. |
 | `RATE_LIMIT_WINDOW_MS` | No | Rate-limit window duration; defaults to `900000`. |

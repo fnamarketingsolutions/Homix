@@ -66,7 +66,7 @@ const envSchema = z
   .superRefine((env, context) => {
     if (env.NODE_ENV !== "production") return;
 
-    for (const key of ["MONGODB_URI", "JWT_ACCESS_SECRET", "JWT_REFRESH_SECRET", "REDIS_URL"]) {
+    for (const key of ["MONGODB_URI", "JWT_ACCESS_SECRET", "JWT_REFRESH_SECRET"]) {
       if (!env[key]) {
         context.addIssue({
           code: z.ZodIssueCode.custom,

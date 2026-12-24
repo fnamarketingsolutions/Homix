@@ -10,6 +10,11 @@ import { closeWebhookRecoveryQueue, startWebhookRecoveryWorker } from "./payment
 
 async function startServer() {
   await connectToDatabase();
+  if (!config.REDIS_URL) {
+    console.warn(
+      "REDIS_URL is not configured; provider offer expiry, payout workers and webhook recovery will use limited fallback behavior.",
+    );
+  }
   const offerWorker = startJobOfferWorker();
   const notificationWorker = startNotificationWorker();
   const payoutWorker = startPayoutWorker();

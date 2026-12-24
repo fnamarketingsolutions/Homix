@@ -50,7 +50,7 @@ Phase 4 adds customer booking and booking-management flows, provider weekly avai
 
 The default booking policy requires payment before confirmation; Phase 7 connects this state to Stripe Checkout and verified payment webhooks. Configuring the admin policy to `none` allows local booking-flow testing without payment. Cancellation outcomes default to manual review; operators must configure policies with appropriate UK consumer-law advice.
 
-Phase 5 adds provider onboarding, private compliance documents, admin verification, weekly and date-specific availability, offer expiry through BullMQ, ranked sequential job offers, provider job status/photo actions, customer-approved extensions, and estimated earnings/payout history. Providers stay restricted until verified; matching checks active account status, valid documents, service qualifications, insurance requirements, service area and schedule. Production requires Redis for offer expiry. In local development without Redis, expired offers are processed when a provider requests their offer list. Configure private S3 access for compliance documents and work photos.
+Phase 5 adds provider onboarding, private compliance documents, admin verification, weekly and date-specific availability, offer expiry through BullMQ, ranked sequential job offers, provider job status/photo actions, customer-approved extensions, and estimated earnings/payout history. Providers stay restricted until verified; matching checks active account status, valid documents, service qualifications, insurance requirements, service area and schedule. Redis is optional; without it, expired offers are processed when a provider requests their offer list and notification delivery runs inline. Configure private S3 access for compliance documents and work photos.
 
 Phase 7 adds Stripe-hosted provider onboarding, customer Checkout sessions, signed/idempotent webhook processing, refund tracking and transfer reversals, payout release jobs, financial ledger entries, notification delivery, and admin payment/refund views. The selected separate-charges-and-transfers flow means the platform initially receives charges and bears associated refund/dispute responsibilities; it is not legal approval to hold or transmit funds. Live processing remains blocked unless `UK_MARKETPLACE_PAYMENTS_APPROVED=true` is explicitly configured alongside live Stripe credentials. See [Stripe payments](docs/PAYMENTS.md) before attempting test-mode or production setup. Provider review/ratings are not complete.
 
@@ -72,3 +72,5 @@ npm run build
 ```
 
 See [Development setup](docs/DEVELOPMENT_SETUP.md) and [Architecture](docs/ARCHITECTURE.md) for booking workflow details.
+
+For public deployments, see [Vercel frontend deployment](docs/VERCEL_DEPLOYMENT.md).

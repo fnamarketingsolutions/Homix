@@ -16,9 +16,6 @@ function getQueue() {
 export async function queueNotificationDelivery(notificationId) {
   const currentQueue = getQueue();
   if (!currentQueue) {
-    if (config.NODE_ENV === "production") {
-      throw new Error("Redis is required to deliver production notifications");
-    }
     const { deliverNotification } = await import("./notification-delivery.js");
     await deliverNotification(notificationId);
     return false;
