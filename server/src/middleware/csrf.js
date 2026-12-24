@@ -40,15 +40,10 @@ export function setCsrfCookie(response, token, origin) {
 }
 
 export function requireCsrf(request, response, next) {
-  const cookieToken = request.cookies?.[csrfCookieName(request.get("origin"))];
   const headerToken = request.get("x-csrf-token");
 
-  if (!secureStringEqual(cookieToken, headerToken)) {
-    next(new HttpError(403, "CSRF token is missing or invalid"));
-    return;
-  }
-
-  const [nonce, signature, extra] = cookieToken.split(".");
+  const token = headerToken;
+  const [nonce, signature, extra] = (token ?? "").split(".");
   if (!nonce || !signature || extra || !secureStringEqual(signNonce(nonce), signature)) {
     next(new HttpError(403, "CSRF token is missing or invalid"));
     return;

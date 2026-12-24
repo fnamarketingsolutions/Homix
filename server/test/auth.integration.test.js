@@ -10,6 +10,7 @@ import { Session } from "../src/models/session.model.js";
 import { User } from "../src/models/user.model.js";
 import { ProviderDocument } from "../src/providers/provider-document.model.js";
 import { clearTestDeliveries, getTestDeliveries } from "../src/services/messaging.js";
+import { createCsrfToken } from "../src/middleware/csrf.js";
 
 const app = createApp();
 let mongo;
@@ -72,6 +73,25 @@ beforeEach(async () => {
 after(async () => {
   await mongoose.disconnect();
   await mongo?.stop();
+});
+
+test("login accepts a signed CSRF header without a browser CSRF cookie", async () => {
+  const passwordHash = await bcrypt.hash("AsecurePass123", 4);
+  await User.create({
+    email: "no-csrf-cookie@example.test",
+    displayName: "No Cookie Customer",
+    passwordHash,
+    role: "customer",
+    status: "active",
+    emailVerifiedAt: new Date(),
+  });
+
+  const response = await request(app)
+    .post("/api/v1/auth/login")
+    .set("x-csrf-token", createCsrfToken())
+    .send({ email: "no-csrf-cookie@example.test", password: "AsecurePass123" });
+
+  assert.equal(response.status, 200);
 });
 
 test("customer verification, saved addresses, role guards and refresh rotation work", async () => {
