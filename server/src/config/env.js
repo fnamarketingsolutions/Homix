@@ -10,7 +10,7 @@ const optionalUrl = z.preprocess(
 );
 
 const optionalString = z.preprocess(
-  (value) => (value === "" ? undefined : value),
+  (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
   z.string().optional(),
 );
 
