@@ -17,20 +17,20 @@ The root `.env.example` documents API and integration settings. Do not commit `.
 | `CLIENT_URL` | No | Customer app origin; defaults to `http://localhost:5173`. |
 | `PROVIDER_URL` | No | Provider app origin; defaults to `http://localhost:5174`. |
 | `ADMIN_URL` | No | Admin app origin; defaults to `http://localhost:5175`. |
-| `AWS_REGION` | Integration | AWS region for server-side AWS services. |
+| `AWS_REGION` | Optional | AWS region for server-side AWS services. Required only when SES/S3 is configured. |
 | `AWS_S3_BUCKET` | Integration | S3 bucket name for catalog images, provider verification documents and private job photos. |
 | `AWS_S3_PUBLIC_BASE_URL` | Integration | Public CDN/base URL used to render uploaded catalog images. |
 | `AWS_ACCESS_KEY_ID` | Integration | AWS access key; prefer an EC2 instance role in deployed environments. |
 | `AWS_SECRET_ACCESS_KEY` | Integration | AWS secret; store in a secret manager, never in the frontend. |
-| `AWS_SES_FROM_EMAIL` | Integration | Verified SES sender email address. |
+| `AWS_SES_FROM_EMAIL` | Optional | Verified SES sender email address. Production email is skipped until this and AWS credentials are configured. |
 | `STRIPE_SECRET_KEY` | Integration | Private Stripe API key. |
 | `STRIPE_WEBHOOK_SECRET` | Integration | Stripe webhook signature secret. |
 | `UK_MARKETPLACE_PAYMENTS_APPROVED` | Production gate | Must be `true` before the API will use live Stripe credentials; set only after legal/compliance approval of the marketplace funds flow. |
 | `CONNECT_PAYOUT_RELEASE_DELAY_HOURS` | No | Delay after verified booking completion before attempting provider payout; defaults to `24`, bounded to 0–720 hours. |
 | `GOOGLE_MAPS_API_KEY` | Integration | Server-side Maps/Geocoding key with API restrictions. |
-| `TWILIO_ACCOUNT_SID` | Integration | Twilio account identifier. |
-| `TWILIO_AUTH_TOKEN` | Integration | Private Twilio token. |
-| `TWILIO_FROM_NUMBER` | Production | Twilio-owned E.164 sender number for SMS verification. |
+| `TWILIO_ACCOUNT_SID` | Optional | Twilio account identifier. |
+| `TWILIO_AUTH_TOKEN` | Optional | Private Twilio token. |
+| `TWILIO_FROM_NUMBER` | Optional | Twilio-owned E.164 sender number for SMS verification. SMS is skipped until all three values are configured. |
 | `REDIS_URL` | Optional | Redis connection URL used by BullMQ for provider offers, notification delivery, payout release and webhook recovery. When omitted, notifications use inline delivery and Redis-dependent offer/payout/webhook queues are unavailable. |
 | `MATCHING_OFFER_TTL_SECONDS` | No | Provider job-offer response window; defaults to `1800` seconds and is bounded to 60–86400 seconds. |
 | `JSON_BODY_LIMIT` | No | JSON and form request size limit; defaults to `1mb`. |

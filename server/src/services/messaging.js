@@ -25,6 +25,11 @@ export async function sendEmail({ to, subject, text }) {
     return;
   }
 
+  if (!config.AWS_REGION || !config.AWS_SES_FROM_EMAIL) {
+    console.warn("AWS SES is not configured; email delivery was skipped.");
+    return;
+  }
+
   sesClient ??= new SESv2Client({ region: config.AWS_REGION });
   await sesClient.send(
     new SendEmailCommand({
@@ -48,6 +53,11 @@ export async function sendSms({ to, text }) {
 
   if (config.NODE_ENV !== "production") {
     console.info(`[development SMS] to=${to}\n${text}`);
+    return;
+  }
+
+  if (!config.TWILIO_ACCOUNT_SID || !config.TWILIO_AUTH_TOKEN || !config.TWILIO_FROM_NUMBER) {
+    console.warn("Twilio is not configured; SMS delivery was skipped.");
     return;
   }
 

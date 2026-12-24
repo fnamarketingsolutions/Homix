@@ -110,22 +110,6 @@ const envSchema = z
       });
     }
 
-    for (const key of [
-      "AWS_REGION",
-      "AWS_SES_FROM_EMAIL",
-      "TWILIO_ACCOUNT_SID",
-      "TWILIO_AUTH_TOKEN",
-      "TWILIO_FROM_NUMBER",
-    ]) {
-      if (!env[key]) {
-        context.addIssue({
-          code: z.ZodIssueCode.custom,
-          path: [key],
-          message: "Required in production for verification and account recovery",
-        });
-      }
-    }
-
     if (
       env.JWT_ACCESS_SECRET &&
       env.JWT_REFRESH_SECRET &&
