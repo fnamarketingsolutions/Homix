@@ -21,6 +21,7 @@ import { BookingDispute } from "../disputes/booking-dispute.model.js";
 import { Address } from "../models/address.model.js";
 import { CustomerProfile } from "../models/customer-profile.model.js";
 import { ProviderProfile } from "../models/provider-profile.model.js";
+import { ProviderDocument } from "../providers/provider-document.model.js";
 import { User } from "../models/user.model.js";
 import { Review } from "../reviews/review.model.js";
 import { SupportTicket } from "../support/support-ticket.model.js";
@@ -322,6 +323,7 @@ async function upsertUser({ email, displayName, phone, role, adminRole, password
     ...(adminRole ? { adminRole } : {}),
     status: "active",
     emailVerifiedAt: new Date(),
+    phoneVerifiedAt: new Date(),
     mustResetPassword: false,
   };
   const existing = await User.findOne({ email }).select("+passwordHash");
@@ -475,7 +477,7 @@ async function createEstimateAndBooking({
 
 export async function seedDemoData({ password }) {
   if (mongoose.connection.readyState !== 1) {
-    throw new Error("Connect to a local development database before seeding demo data");
+    throw new Error("Connect to the staging or local development database before seeding demo data");
   }
   if (typeof password !== "string" || password.length < 12) {
     throw new Error("A demo password of at least 12 characters is required");
@@ -666,6 +668,22 @@ export async function seedDemoData({ password }) {
       declinedOffers: 0,
       payoutOnboardingStatus: "not_started",
       profileCompletion: 100,
+      onboardingSubmittedAt: new Date(),
+    });
+
+    await upsert(ProviderDocument, {
+      provider: profile.user._id,
+      kind: "identity",
+    }, {
+      provider: profile.user._id,
+      kind: "identity",
+      storageKey: `staging/demo/${profile.user._id}/identity.pdf`,
+      originalName: "fictional-identity-document.pdf",
+      contentType: "application/pdf",
+      size: 100,
+      reviewStatus: "approved",
+      reviewedAt: new Date(),
+      reviewNote: "Fictional staging/demo verification fixture.",
     });
 
     await upsert(ProviderAvailability, { provider: profile.user._id }, {

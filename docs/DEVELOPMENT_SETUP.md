@@ -106,6 +106,22 @@ The command refuses to run unless `NODE_ENV=development`, the explicit confirmat
 
 The seed is idempotent and preserves unrelated records. It updates only the dedicated demo accounts and seeded catalog/content records. Never use these accounts, sample prices, verification fixtures or postcode coverage in production.
 
+### Staging demo dataset
+
+Use the staging seeder only for a dedicated staging MongoDB database that is never used for live customer or payment operations.
+
+Run it with production-shaped environment variables but without starting the API locally:
+
+```powershell
+$env:ALLOW_STAGING_DEMO_SEED = "YES"
+$env:SEED_DEMO_PASSWORD = Read-Host "Enter staging-only password"
+npm run seed:demo:staging --workspace @homix/server
+Remove-Item Env:ALLOW_STAGING_DEMO_SEED
+Remove-Item Env:SEED_DEMO_PASSWORD
+```
+
+The staging guard refuses loopback MongoDB targets and requires explicit confirmation. It creates the five dedicated demo accounts, full catalog, availability, provider identity fixtures, operational records and CMS content. Rotate any database credential before using an existing URI that has appeared in logs or source files.
+
 ## Production environment
 
 Set `NODE_ENV=production`, `MONGODB_URI`, and two distinct random JWT secrets of at least 32 characters before starting the API. Configure real external service credentials only in the server environment or a managed secret store. Review [Environment variables](ENVIRONMENT_VARIABLES.md) before deployment.

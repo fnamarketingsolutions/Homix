@@ -21,6 +21,7 @@ import { BookingDispute } from "../src/disputes/booking-dispute.model.js";
 import { FinancialLedgerEntry } from "../src/payments/financial-ledger-entry.model.js";
 import { PaymentTransaction } from "../src/payments/payment-transaction.model.js";
 import { ProviderProfile } from "../src/models/provider-profile.model.js";
+import { ProviderDocument } from "../src/providers/provider-document.model.js";
 import { User } from "../src/models/user.model.js";
 import { Review } from "../src/reviews/review.model.js";
 import { SupportTicket } from "../src/support/support-ticket.model.js";
@@ -57,6 +58,7 @@ test("full local demo seed is complete, payment-free, and idempotent", async () 
   assert.equal(await PricingRule.countDocuments({ isActive: true }), 15);
   assert.equal(await ServiceArea.countDocuments({ isActive: true }), 135);
   assert.equal(await ProviderAvailability.countDocuments({}), 3);
+  assert.equal(await ProviderDocument.countDocuments({ kind: "identity", reviewStatus: "approved" }), 3);
   assert.equal(await BookingEstimate.countDocuments({}), 3);
   assert.equal(await PricingEstimate.countDocuments({}), 3);
   assert.equal(await Review.countDocuments({ status: "published" }), 1);
