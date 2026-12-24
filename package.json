@@ -1,0 +1,27 @@
+{
+  "name": "homix-marketplace",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/customer",
+    "apps/provider",
+    "apps/admin",
+    "server",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:customer": "npm run dev --workspace @homix/customer",
+    "dev:provider": "npm run dev --workspace @homix/provider",
+    "dev:admin": "npm run dev --workspace @homix/admin",
+    "dev:server": "npm run dev --workspace @homix/server",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
+}

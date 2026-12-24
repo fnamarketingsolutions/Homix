@@ -1,0 +1,41 @@
+{
+  "name": "@homix/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --import ./src/env-setup.js --test",
+    "bootstrap:super-admin": "node src/scripts/bootstrap-super-admin.js",
+    "seed:catalog": "node src/scripts/seed-catalog.js",
+    "seed:demo:local": "node src/scripts/seed-demo-local.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.758.0",
+    "@aws-sdk/client-sesv2": "^3.758.0",
+    "@aws-sdk/s3-request-presigner": "^3.758.0",
+    "@homix/shared": "0.1.0",
+    "bcryptjs": "^2.4.3",
+    "bullmq": "^6.7.12",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "file-type": "^21.3.4",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.2",
+    "socket.io": "^4.8.1",
+    "stripe": "^23.2.0",
+    "twilio": "^5.4.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "supertest": "^7.0.0"
+  }
+}
